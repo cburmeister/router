@@ -98,6 +98,10 @@ actual_cost_mode: by_subgraph
         .await
     }
 
+    // ---- federated_ships_fragment × vehicles ---------------------------
+    // The entity fetch for `owner` extends the items of `ships`, so it is sized by
+    // the list size `ships` is costed with in `vehicles`, not by the one of `users`.
+
     #[ntex::test]
     async fn federated_ships_fragment_1_null_null() {
         run_case(
@@ -132,7 +136,7 @@ actual_cost_mode: by_subgraph
             1,
             None,
             Some(3),
-            8.0,
+            10.0,
             15.0,
         )
         .await
@@ -145,7 +149,7 @@ actual_cost_mode: by_subgraph
             1,
             Some(2),
             Some(3),
-            10.0,
+            11.0,
             15.0,
         )
         .await
@@ -184,7 +188,7 @@ actual_cost_mode: by_subgraph
             10,
             None,
             Some(3),
-            26.0,
+            19.0,
             15.0,
         )
         .await
@@ -197,7 +201,7 @@ actual_cost_mode: by_subgraph
             10,
             Some(2),
             Some(3),
-            10.0,
+            11.0,
             15.0,
         )
         .await
