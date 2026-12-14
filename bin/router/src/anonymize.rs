@@ -1137,7 +1137,12 @@ mod tests {
         let operation = "{ stations { summary } }";
         let anonymizer = anonymizer(7);
         let anonymous = anonymizer.anonymize_supergraph(sdl).unwrap();
-        for detail in ["specs.apollo.dev/connect/", "/stations", "/summaries", "$batch.id"] {
+        for detail in [
+            "specs.apollo.dev/connect/",
+            "/stations",
+            "/summaries",
+            "$batch.id",
+        ] {
             assert!(!anonymous.contains(detail), "leaked {detail}");
         }
         let plan = |schema: &str, query: &str| {
