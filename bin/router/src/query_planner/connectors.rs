@@ -20,7 +20,7 @@ pub(crate) mod expand;
 pub(crate) mod mapping;
 use mapping::{Selection, StringTemplate, UrlKind};
 
-const CONNECT_SPEC: &str = "https://specs.apollo.dev/connect/";
+pub(crate) const CONNECT_SPEC: &str = "https://specs.apollo.dev/connect/";
 
 type Literal<'a> = Value<'a, String>;
 
